@@ -1,0 +1,35 @@
+{
+  "extends": [
+    "config:recommended"
+  ],
+  "baseBranches": [
+    "main"
+  ],
+  "packageRules": [
+    {
+      "matchManagers": [
+        "maven",
+        "maven-wrapper"
+      ],
+      "groupName": "maven-updates",
+      "matchUpdateTypes": [
+        "patch",
+        "minor"
+      ],
+      "automerge": false,
+      "rebaseWhen": "behind-base-branch"
+    },
+    {
+      "matchManagers": [
+        "maven",
+        "maven-wrapper"
+      ],
+      "groupName": "maven-updates-major",
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "automerge": false,
+      "rebaseWhen": "behind-base-branch"
+    }
+  ]
+}
